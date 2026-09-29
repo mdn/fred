@@ -156,7 +156,7 @@ export class MDNPlayRunner extends L10nMixin(LitElement) {
           ${ref(this._iframe)}
           src=${this._src}
           title=${this.l10n("play-runner-title")`Output`}
-          allow=${ifDefined(this.allow)}
+          allow=${ifDefined(this.allow ?? "camera; microphone")}
           sandbox=${[
             ...new Set([
               "allow-scripts",
