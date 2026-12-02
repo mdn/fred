@@ -2,6 +2,10 @@ name: "PR conflicts"
 
 on:
   push:
+    # No PRs target bot branches.
+    branches-ignore:
+      - "dependabot/**"
+      - "release-please--**"
   pull_request_target:
     branches:
       - main
@@ -12,8 +16,9 @@ permissions:
   pull-requests: write
 
 concurrency:
-  group: pr-rebase-needed-${{ github.event.pull_request.number }}
-  cancel-in-progress: true
+  # Each run scans all open PRs, so serialize runs.
+  group: pr-rebase-needed
+  queue: max
 
 jobs:
   labeler:
