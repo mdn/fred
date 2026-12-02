@@ -1,5 +1,25 @@
 # Changelog
 
+## [2.13.0](https://github.com/mdn/fred/compare/v2.12.0...v2.13.0) (2026-12-02)
+
+
+### Features
+
+* **menu:** add MCP server to Tools menu ([#2118](https://github.com/mdn/fred/issues/2118)) ([dfee456](https://github.com/mdn/fred/commit/dfee456324539609cb384194471281b451158590))
+
+
+### Bug Fixes
+
+* **button:** make label rendering deterministic ([#936](https://github.com/mdn/fred/issues/936)) ([48bd9d2](https://github.com/mdn/fred/commit/48bd9d22fb8a6a0ede4b645f078113be2875d27b))
+* **css:** resolve Stylelint 18 errors ([#2120](https://github.com/mdn/fred/issues/2120)) ([6344586](https://github.com/mdn/fred/commit/6344586cbd908c7ccc39cda47b62ac5f193e973f))
+
+
+### Miscellaneous
+
+* **deps:** bump @mdn/rari from 1.3.1 to 1.3.2 ([#2138](https://github.com/mdn/fred/issues/2138)) ([6c14379](https://github.com/mdn/fred/commit/6c1437979e069b5cff3e465732592276d377adf8))
+* **deps:** bump cross-spawn from 7.0.6 to 7.1.2 ([#2129](https://github.com/mdn/fred/issues/2129)) ([88e5320](https://github.com/mdn/fred/commit/88e5320563fb1c30684c84fb65fac6be3c972b14))
+* **deps:** bump react-router and react-router-dom ([#2127](https://github.com/mdn/fred/issues/2127)) ([c4ad1a7](https://github.com/mdn/fred/commit/c4ad1a722551b7dee49743b97ec4045555db86a8))
+
 ## [2.12.0](https://github.com/mdn/fred/compare/v2.11.1...v2.12.0) (2026-11-30)
 
 
