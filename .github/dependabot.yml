@@ -50,6 +50,12 @@ updates:
           - "@rspack/*"
         update-types:
           - major
+      stylelint:
+        patterns:
+          - stylelint
+          - stylelint-*
+        update-types:
+          - major
       wdio:
         patterns:
           - "@wdio/*"
