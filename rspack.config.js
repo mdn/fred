@@ -472,7 +472,8 @@ const legacyConfig = merge(
         generate: (_seed, files) =>
           files
             .map((file) => file.path)
-            .filter((path) => !path.endsWith(".map")),
+            .filter((path) => !path.endsWith(".map"))
+            .toSorted(),
       }),
     ],
     module: {
