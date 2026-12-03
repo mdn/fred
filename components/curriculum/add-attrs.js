@@ -1,4 +1,12 @@
 /**
+ * @param {string} value
+ * @returns {string}
+ */
+function escapeAttr(value) {
+  return value.replaceAll("&", "&amp;").replaceAll('"', "&quot;");
+}
+
+/**
  * @param {import("@lit").SVGTemplateResult} original
  * @param {{[key: string]: string}} attrs
  * @returns {import("@lit").SVGTemplateResult}
@@ -6,7 +14,7 @@
 export function addAttrs(original, attrs) {
   // turn { role: 'img', 'aria-label': 'Foo' } into: role="img" aria-label="Foo"
   const attrString = Object.entries(attrs)
-    .map(([k, v]) => `${k}="${v}"`)
+    .map(([k, v]) => `${k}="${escapeAttr(v)}"`)
     .join(" ");
   const head = original.strings[0];
   if (!head) {
