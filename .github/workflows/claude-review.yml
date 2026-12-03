@@ -123,6 +123,9 @@ jobs:
           # content as untrusted: it never checks out or executes the PR head,
           # and Claude is restricted to read-only inspection plus commenting.
           allowed_non_write_users: "*"
+          # Since v1.0.288 the action skips fork PRs unless opted in. Safe for
+          # the same reason as above: the PR head is never checked out or run.
+          allow_fork_prs: "true"
           prompt: |
             REPO: ${{ github.repository }}
             PR NUMBER: ${{ github.event.pull_request.number }}
