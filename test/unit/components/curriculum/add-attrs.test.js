@@ -36,7 +36,7 @@ describe("addAttrs", () => {
     );
   });
 
-  it("inserts values literally", () => {
+  describe("inserts values literally", () => {
     const cases = [
       { name: "`$&`", value: "Cost $& more", expected: "Cost $&amp; more" },
       { name: "`$'`", value: "a $' b", expected: "a $' b" },
@@ -44,18 +44,21 @@ describe("addAttrs", () => {
     ];
 
     for (const { name, value, expected } of cases) {
-      const icon = svg`<svg viewBox="0 0 1 1"></svg>`;
+      it(name, () => {
+        const icon = svg`<svg viewBox="0 0 1 1"></svg>`;
+        const out = collectResultSync(
+          render(addAttrs(icon, { "data-x": value })),
+        );
 
-      assert.ok(
-        collectResultSync(render(addAttrs(icon, { "data-x": value }))).includes(
-          `<svg viewBox="0 0 1 1" data-x="${expected}"></svg>`,
-        ),
-        name,
-      );
+        assert.ok(
+          out.includes(`<svg viewBox="0 0 1 1" data-x="${expected}"></svg>`),
+          out,
+        );
+      });
     }
   });
 
-  it('escapes `&` and `"` in values', () => {
+  describe('escapes `&` and `"` in values', () => {
     const cases = [
       { name: "quote", value: 'a"b', expected: 'data-x="a&quot;b"' },
       { name: "ampersand", value: "a&b", expected: 'data-x="a&amp;b"' },
@@ -63,14 +66,17 @@ describe("addAttrs", () => {
     ];
 
     for (const { name, value, expected } of cases) {
-      const icon = svg`<svg viewBox="0 0 1 1"></svg>`;
+      it(name, () => {
+        const icon = svg`<svg viewBox="0 0 1 1"></svg>`;
+        const out = collectResultSync(
+          render(addAttrs(icon, { "data-x": value })),
+        );
 
-      assert.ok(
-        collectResultSync(render(addAttrs(icon, { "data-x": value }))).includes(
-          `<svg viewBox="0 0 1 1" ${expected}></svg>`,
-        ),
-        name,
-      );
+        assert.ok(
+          out.includes(`<svg viewBox="0 0 1 1" ${expected}></svg>`),
+          out,
+        );
+      });
     }
   });
 });
