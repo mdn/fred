@@ -35,4 +35,23 @@ describe("addAttrs", () => {
       collectResultSync(render(addAttrs(icon, { class: "x" }))),
     );
   });
+
+  it("inserts values literally", () => {
+    const cases = [
+      { name: "`$&`", value: "Cost $& more" },
+      { name: "`$'`", value: "a $' b" },
+      { name: "`$1`", value: "$1" },
+    ];
+
+    for (const { name, value } of cases) {
+      const icon = svg`<svg viewBox="0 0 1 1"></svg>`;
+
+      assert.ok(
+        collectResultSync(render(addAttrs(icon, { "data-x": value }))).includes(
+          `<svg viewBox="0 0 1 1" data-x="${value}"></svg>`,
+        ),
+        name,
+      );
+    }
+  });
 });

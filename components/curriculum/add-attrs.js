@@ -12,7 +12,10 @@ export function addAttrs(original, attrs) {
   if (!head) {
     return original;
   }
-  const newHead = head.replace(/<svg([\s\S]*?)>/, `<svg$1 ${attrString}>`);
+  const newHead = head.replace(
+    /<svg([\s\S]*?)>/,
+    (_match, rest) => `<svg${rest} ${attrString}>`,
+  );
   const restStrings = original.strings.slice(1);
   const strings = Object.freeze(
     Object.assign([newHead, ...restStrings], {
