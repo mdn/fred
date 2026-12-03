@@ -44,3 +44,37 @@
     visibility: hidden;
   }
 }
+
+.heading-parent {
+  font-weight: normal;
+  color: var(--color-text-secondary);
+
+  a:not(:hover) {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  /* Word joiner keeps the separator with its text, zero-width space allows a break after it. */
+  &::after {
+    margin-inline: 0.25em;
+    content: "\2060\203A\200B" / "";
+  }
+}
+
+.heading:has(> .heading-parent) {
+  overflow-wrap: break-word;
+
+  /* Show the hash at the start of the heading, not before the anchor. */
+  @media not (--screen-small-and-narrower) {
+    position: relative;
+
+    .heading-anchor::before {
+      top: 0;
+      left: 0;
+    }
+
+    &:hover .heading-anchor::before {
+      visibility: visible;
+    }
+  }
+}
