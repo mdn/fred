@@ -118,7 +118,7 @@ export class MDNLanguageSwitcher extends L10nMixin(LitElement) {
               icon-only
               href="https://github.com/orgs/mdn/discussions/739"
               target="_blank"
-              title=${this.l10n(
+              description=${this.l10n(
                 "language-switcher-enable-this-setting-to-always-sw",
               )`Enable this setting to always switch to the current language when available. (Click to learn more.)`}
               >${this.l10n(
