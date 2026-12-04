@@ -155,7 +155,7 @@ export class MDNPlayRunner extends L10nMixin(LitElement) {
         <iframe
           ${ref(this._iframe)}
           src=${this._src}
-          title=${this.l10n("play-runner-title")`Runner`}
+          title=${this.l10n("play-runner-title")`Output`}
           allow=${ifDefined(this.allow)}
           sandbox=${[
             ...new Set([
