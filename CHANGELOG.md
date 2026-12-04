@@ -1,5 +1,13 @@
 # Changelog
 
+## [2.13.1](https://github.com/mdn/fred/compare/v2.13.0...v2.13.1) (2026-12-04)
+
+
+### Bug Fixes
+
+* **a11y:** make skip link target focusable ([#1960](https://github.com/mdn/fred/issues/1960)) ([d14be48](https://github.com/mdn/fred/commit/d14be48a80aa627e79e32da5f1a6326778e7ffed))
+* **build:** sort crawled files + legacy manifest for deterministic output ([#2146](https://github.com/mdn/fred/issues/2146)) ([24af3a1](https://github.com/mdn/fred/commit/24af3a1802ff113f90a8059fb31d4054ffaaf0e7))
+
 ## [2.13.0](https://github.com/mdn/fred/compare/v2.12.0...v2.13.0) (2026-12-02)
 
 
