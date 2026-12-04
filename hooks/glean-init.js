@@ -7,6 +7,7 @@ import {
 } from "../components/env/index.js";
 import { ViewedObserver } from "../components/viewed-controller/viewed-observer.js";
 import { gleanClick } from "../utils/glean.js";
+import { stripUtmParams } from "../utils/strip-utm-params.js";
 import { userIsOptedOut } from "../utils/telemetry-opt-out.js";
 
 const GLEAN_APP_ID = "mdn-fred";
@@ -23,6 +24,14 @@ Glean.initialize(GLEAN_APP_ID, uploadEnabled, {
   enableAutoElementClickEvents: true,
   channel: GLEAN_CHANNEL,
 });
+
+// Glean captures the original page URL during initialization.
+// Later event pings can be associated with that page load via glean.page_id.
+const originalUrl = globalThis.location.href;
+const cleanUrl = stripUtmParams(originalUrl);
+if (cleanUrl !== originalUrl) {
+  globalThis.history.replaceState(globalThis.history.state, "", cleanUrl);
+}
 
 // data-glean-toggle-open
 document.addEventListener("toggle", (event) => {
