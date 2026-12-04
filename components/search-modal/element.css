@@ -144,6 +144,10 @@ ul {
 li[data-selected] {
   background: var(--color-background-blue);
   border-color: var(--color-blue-50);
+
+  &:has(:focus-visible) {
+    border-color: transparent;
+  }
 }
 
 li {
@@ -199,6 +203,11 @@ button .icon {
   svg {
     width: 1em;
     height: 1em;
+  }
+
+  &:focus-visible {
+    outline: 2px solid;
+    outline-offset: -2px;
   }
 }
 
