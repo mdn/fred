@@ -10,6 +10,7 @@ export class MDNButton extends LitElement {
     return {
       disabled: { type: Boolean },
       disabledReason: { type: String, attribute: "disabled-reason" },
+      description: { type: String },
       variant: { type: String },
       action: { type: String },
       icon: { state: true },
@@ -25,6 +26,7 @@ export class MDNButton extends LitElement {
     super();
     this.disabled = false;
     this.disabledReason = "";
+    this.description = "";
     /** @type {import("@lit").TemplateResult | undefined} */
     this.icon = undefined;
     this.iconOnly = false;
@@ -63,10 +65,12 @@ export class MDNButton extends LitElement {
   }
 
   render() {
+    // Attributes on the host aren't exposed to assistive technology, so the
+    // description must be set on the inner control.
     const title =
       !this.href && this.disabled && this.disabledReason
         ? this.disabledReason
-        : undefined;
+        : this.description || undefined;
     return Button({
       label: html`<slot></slot>`,
       labelId: "label",
