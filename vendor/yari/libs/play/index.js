@@ -278,14 +278,19 @@ export function renderHtml(state = null) {
             ? html`<style>
                 @font-face {
                   font-family: "Inter";
-                  src:
-                    url("/shared-assets/fonts/Inter.var.woff2")
-                      format("woff2 supports variations"),
-                    url("/shared-assets/fonts/Inter.var.woff2")
-                      format("woff2-variations");
-                  font-weight: 1 999;
-                  font-stretch: 75% 100%;
-                  font-style: oblique 0deg 20deg;
+                  src: url("/shared-assets/fonts/inter/InterVariable.woff2")
+                    format("woff2");
+                  font-weight: 100 900;
+                  font-style: normal;
+                  font-display: swap;
+                }
+
+                @font-face {
+                  font-family: "Inter";
+                  src: url("/shared-assets/fonts/inter/InterVariable-Italic.woff2")
+                    format("woff2");
+                  font-weight: 100 900;
+                  font-style: italic;
                   font-display: swap;
                 }
 
@@ -360,14 +365,19 @@ export function renderHtml(state = null) {
             ? html`<style>
                 @font-face {
                   font-family: "Inter";
-                  src:
-                    url("/shared-assets/fonts/Inter.var.woff2")
-                      format("woff2 supports variations"),
-                    url("/shared-assets/fonts/Inter.var.woff2")
-                      format("woff2-variations");
-                  font-weight: 1 999;
-                  font-stretch: 75% 100%;
-                  font-style: oblique 0deg 20deg;
+                  src: url("/shared-assets/fonts/inter/InterVariable.woff2")
+                    format("woff2");
+                  font-weight: 100 900;
+                  font-style: normal;
+                  font-display: swap;
+                }
+
+                @font-face {
+                  font-family: "Inter";
+                  src: url("/shared-assets/fonts/inter/InterVariable-Italic.woff2")
+                    format("woff2");
+                  font-weight: 100 900;
+                  font-style: italic;
                   font-display: swap;
                 }
 
