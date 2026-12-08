@@ -502,7 +502,7 @@ export class MDNCompatTable extends L10nMixin(LitElement) {
             type="button"
             aria-controls=${ifDefined(hasHistory ? timelineId : undefined)}
             aria-expanded=${ifDefined(hasHistory ? isExpanded : undefined)}
-            title=${ifDefined(hasHistory && "Toggle history")}
+            title=${ifDefined(hasHistory ? "Toggle history" : undefined)}
             @click=${handleClick}
           >
             ${this._renderCellText(support, browser)}
