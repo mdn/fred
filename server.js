@@ -105,6 +105,22 @@ async function serverRenderMiddleware(req, res, page) {
 }
 
 /**
+ * @param {Request} req
+ * @param {Response} res
+ * @param {string} [component]
+ */
+function renderSandbox(req, res, component) {
+  return serverRenderMiddleware(req, res, {
+    renderer: "Sandbox",
+    pageTitle: component ? `${component} sandbox` : "Fred sandbox",
+    url: req.path,
+    sandbox: {
+      component,
+    },
+  });
+}
+
+/**
  * @param {import("http").IncomingMessage} stream
  * @returns {Promise<Buffer>}
  */
@@ -243,20 +259,10 @@ export async function startServer() {
     res.redirect(302, "/en-US/sandbox");
   });
 
-  app.get(
-    ["/:locale/sandbox", "/:locale/sandbox/:component"],
-    async (req, res) => {
-      const { component } = req.params;
-
-      await serverRenderMiddleware(req, res, {
-        renderer: "Sandbox",
-        pageTitle: component ? `${component} sandbox` : "Fred sandbox",
-        url: req.path,
-        sandbox: {
-          component,
-        },
-      });
-    },
+  // Separate routes (not an array path) keep `req.params` precisely typed.
+  app.get("/:locale/sandbox", (req, res) => renderSandbox(req, res));
+  app.get("/:locale/sandbox/:component", (req, res) =>
+    renderSandbox(req, res, req.params.component),
   );
 
   app.use(
