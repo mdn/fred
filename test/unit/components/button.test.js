@@ -127,3 +127,62 @@ describe("Button labels", () => {
     assert.match(output, /class="icon"[^>]*aria-hidden="true"/);
   });
 });
+
+describe("Button description", () => {
+  for (const { name, template, tag, expected } of [
+    {
+      name: "describes a button",
+      template: html`<mdn-button description="Hint">Label</mdn-button>`,
+      tag: "button",
+      expected: "Hint",
+    },
+    {
+      name: "describes a link",
+      template: html`<mdn-button href="/docs/" description="Hint"
+        >Label</mdn-button
+      >`,
+      tag: "a",
+      expected: "Hint",
+    },
+    {
+      name: "omits the description when unset",
+      template: html`<mdn-button>Label</mdn-button>`,
+      tag: "button",
+      expected: undefined,
+    },
+    {
+      name: "prefers the disabled reason on a disabled button",
+      template: html`<mdn-button
+        disabled
+        disabled-reason="Reason"
+        description="Hint"
+        >Label</mdn-button
+      >`,
+      tag: "button",
+      expected: "Reason",
+    },
+    {
+      name: "keeps the description on an enabled button with a disabled reason",
+      template: html`<mdn-button disabled-reason="Reason" description="Hint"
+        >Label</mdn-button
+      >`,
+      tag: "button",
+      expected: "Hint",
+    },
+  ]) {
+    it(name, () => {
+      const output = [...render(template)].join("");
+      const control = output.match(
+        new RegExp(String.raw`<${tag}\s+class="button"[^>]*>`),
+      )?.[0];
+      assert.ok(control, `renders an inner <${tag}>`);
+      for (const attribute of ["title", "aria-description"]) {
+        assert.equal(
+          control.match(new RegExp(String.raw`\s${attribute}="([^"]*)"`))?.[1],
+          expected,
+          attribute,
+        );
+      }
+    });
+  }
+});

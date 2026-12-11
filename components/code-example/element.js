@@ -83,8 +83,7 @@ export class MDNCodeExample extends L10nMixin(LitElement) {
                   href=${this.liveSample?.breakoutLink}
                   target="_blank"
                   rel="opener"
-                  aria-label=${this.l10n("example-play-button-title")}
-                  title=${this.l10n("example-play-button-title")}
+                  description=${this.l10n("example-play-button-title")}
                   >${this.l10n("example-play-button-label")}</mdn-button
                 >`
               : nothing
