@@ -51,12 +51,15 @@ jobs:
             const after = versions("package-lock.json");
             // Group packages with the same version changes.
             const groups = {};
+            let updates = 0;
             for (const name of Object.keys({ ...before, ...after }).sort()) {
               const removed = [...(before[name] ?? [])].filter((v) => !after[name]?.has(v));
               const added = [...(after[name] ?? [])].filter((v) => !before[name]?.has(v));
               const change = [...removed.map((v) => `- ${v}`), ...added.map((v) => `+ ${v}`)].join("\n");
               if (change) (groups[change] ??= []).push(`# ${name}`);
+              if (removed.length && added.length) updates++;
             }
+            core.setOutput("title", `chore(deps): bump package-lock.json with ${updates} update${updates === 1 ? "" : "s"}`);
             // Stay below GitHub's limit of 65536 characters per PR body.
             return Object.entries(groups)
               .map(([change, names]) => [...names, change].join("\n"))
@@ -67,14 +70,14 @@ jobs:
         uses: peter-evans/create-pull-request@3ffccacd46053766916f087ce41d627c0b8cf2d1 # v8.1.3
         with:
           token: ${{ secrets.MDN_BOT_PAT }}
-          commit-message: "build(deps): refresh lockfile"
+          commit-message: ${{ steps.summary.outputs.title }}
           author: mdn-bot <108879845+mdn-bot@users.noreply.github.com>
           committer: mdn-bot <108879845+mdn-bot@users.noreply.github.com>
           signoff: false
           branch: refresh-lockfile
           delete-branch: true
           add-paths: package-lock.json
-          title: "build(deps): refresh lockfile"
+          title: ${{ steps.summary.outputs.title }}
           body: |
             The versions changed by `npm update --package-lock-only` are:
 
