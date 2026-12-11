@@ -28,9 +28,13 @@ jobs:
 
       # Dependabot only bumps direct dependencies. Mirror its cooldown (see dependabot.yml).
       - name: Update lockfile
+        id: update
         run: |
           cp package-lock.json "$RUNNER_TEMP/package-lock.before.json"
-          npm update --package-lock-only --ignore-scripts --min-release-age=3 --min-release-age-exclude='@mdn/*'
+          command="npm update --package-lock-only --ignore-scripts --min-release-age=3 --min-release-age-exclude='@mdn/*'"
+          echo "command=$command" >> "$GITHUB_OUTPUT"
+          echo "npm=$(npm --version)" >> "$GITHUB_OUTPUT"
+          eval "$command"
 
       - name: Summarize changes
         id: summary
@@ -79,7 +83,13 @@ jobs:
           add-paths: package-lock.json
           title: ${{ steps.summary.outputs.title }}
           body: |
-            The versions changed by `npm update --package-lock-only` are:
+            Ran with npm ${{ steps.update.outputs.npm }}:
+
+            ```sh
+            ${{ steps.update.outputs.command }}
+            ```
+
+            The versions changed are:
 
             ```diff
             ${{ steps.summary.outputs.result }}
