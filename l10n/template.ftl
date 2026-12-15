@@ -287,6 +287,7 @@ brand-web-docs = MDN Web Docs
 meta-description = The MDN Web Docs site provides information about Open Web technologies including HTML, CSS, and APIs for both Web sites and progressive web apps.
 logo-alt = The MDN logo
 pagination-pagination = Pagination
+play-runner-title = Output
 playground-do-you-really-want-to-clear-ever = Do you really want to clear everything?
 playground-do-you-really-want-to-revert-you = Do you really want to revert your changes?
 playground-playground = Playground

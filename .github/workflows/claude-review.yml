@@ -109,7 +109,7 @@ jobs:
       # below keep Claude read-only - it inspects the data and posts comments,
       # but does not apply the diff or execute any repository code.
       - name: Claude code review
-        uses: anthropics/claude-code-action@acfe7992852970efb4fee683d63d628e3e52df67 # v1.0.286
+        uses: anthropics/claude-code-action@d305b0f28abc435c6c13fb5a49abec683fbfc74f # v1.0.296
         with:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           anthropic_federation_rule_id: fdrl_01NjNUAm6hgd28kiXMTHpoja
@@ -123,6 +123,9 @@ jobs:
           # content as untrusted: it never checks out or executes the PR head,
           # and Claude is restricted to read-only inspection plus commenting.
           allowed_non_write_users: "*"
+          # Since v1.0.288 the action skips fork PRs unless opted in. Safe for
+          # the same reason as above: the PR head is never checked out or run.
+          allow_fork_prs: "true"
           prompt: |
             REPO: ${{ github.repository }}
             PR NUMBER: ${{ github.event.pull_request.number }}

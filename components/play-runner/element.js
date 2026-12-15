@@ -4,6 +4,7 @@ import { ifDefined } from "lit/directives/if-defined.js";
 import { keyed } from "lit/directives/keyed.js";
 import { createRef, ref } from "lit/directives/ref.js";
 
+import { L10nMixin } from "../../l10n/mixin.js";
 import { ThemeController } from "../color-theme/controller.js";
 import {
   PLAYGROUND_BASE_HOST,
@@ -21,7 +22,7 @@ import styles from "./element.css?lit";
  * @import { Ref } from "lit/directives/ref.js";
  */
 
-export class MDNPlayRunner extends LitElement {
+export class MDNPlayRunner extends L10nMixin(LitElement) {
   static ssr = false;
 
   static get properties() {
@@ -154,7 +155,7 @@ export class MDNPlayRunner extends LitElement {
         <iframe
           ${ref(this._iframe)}
           src=${this._src}
-          title="runner"
+          title=${this.l10n("play-runner-title")`Output`}
           allow=${ifDefined(this.allow)}
           sandbox=${[
             ...new Set([

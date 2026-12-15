@@ -1,5 +1,24 @@
 # Changelog
 
+## [2.13.1](https://github.com/mdn/fred/compare/v2.13.0...v2.13.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* **a11y:** make skip link target focusable ([#1960](https://github.com/mdn/fred/issues/1960)) ([d14be48](https://github.com/mdn/fred/commit/d14be48a80aa627e79e32da5f1a6326778e7ffed))
+* **build:** sort crawled files + legacy manifest for deterministic output ([#2146](https://github.com/mdn/fred/issues/2146)) ([24af3a1](https://github.com/mdn/fred/commit/24af3a1802ff113f90a8059fb31d4054ffaaf0e7))
+* **compat-table:** omit "Toggle history" title without history ([#2150](https://github.com/mdn/fred/issues/2150)) ([9218dc1](https://github.com/mdn/fred/commit/9218dc1adcf40d21d43bd6fe6aff2bb1e580f9ad))
+* **play-runner:** localize iframe title ([#2151](https://github.com/mdn/fred/issues/2151)) ([dd91f54](https://github.com/mdn/fred/commit/dd91f54dcde351ab468bcee44292e8f5c0d6e318))
+* **playground:** add Inter italic face to runners ([#2154](https://github.com/mdn/fred/issues/2154)) ([a71df4e](https://github.com/mdn/fred/commit/a71df4e1ed010c96c12e3250a45d701905e5f537))
+
+
+### Miscellaneous
+
+* **deps:** bump @mdn/rari from 1.3.2 to 1.3.3 ([#2174](https://github.com/mdn/fred/issues/2174)) ([d30c248](https://github.com/mdn/fred/commit/d30c24869a1ba89efb59fe66738eb1b2daa342f0))
+* **deps:** bump concurrently ([27ba8f7](https://github.com/mdn/fred/commit/27ba8f75391bfed49212e9b7a72f62724363faf4))
+* **deps:** bump concurrently from 10.0.7 to 10.1.0 in the npm-prod group ([#2156](https://github.com/mdn/fred/issues/2156)) ([27ba8f7](https://github.com/mdn/fred/commit/27ba8f75391bfed49212e9b7a72f62724363faf4))
+* **deps:** bump package-lock.json with 380 updates ([#2167](https://github.com/mdn/fred/issues/2167)) ([514ec77](https://github.com/mdn/fred/commit/514ec7761067f875998309828724adc6878efdac))
+
 ## [2.13.0](https://github.com/mdn/fred/compare/v2.12.0...v2.13.0) (2026-12-02)
 
 
