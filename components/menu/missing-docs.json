@@ -1,15 +1,17 @@
 {
   "es": [
     "Web/CSS/Guides/Colors/Applying_color",
+    "Web/CSS/Guides/Colors/Color_format_converter",
     "Web/CSS/Guides/Colors/Color_mixer",
     "Web/CSS/Guides/Shapes/Shape_generator",
     "Web/CSS/Reference/At-rules",
     "Web/CSS/Reference/Selectors",
     "Web/CSS/Reference/Values",
+    "Web/HTML",
     "Web/HTML/Guides/Cheatsheet"
   ],
   "fr": [],
-  "ja": [],
+  "ja": ["Web/HTML/Guides/Date_and_time_formats", "Web/Security"],
   "ko": [
     "Learn_web_development/Core",
     "Web/API/Web_Animations_API/Using_the_Web_Animations_API",
@@ -60,6 +62,7 @@
     "Learn_web_development/Core",
     "Web/API/HTML_DOM_API",
     "Web/CSS/Guides",
+    "Web/CSS/Guides/Backgrounds_and_borders/Box-shadow_generator",
     "Web/CSS/Guides/Colors/Color_mixer",
     "Web/CSS/Guides/Shapes/Shape_generator",
     "Web/CSS/How_to/Layout_cookbook/Card",
@@ -104,6 +107,7 @@
     "Web/CSS/Reference/At-rules",
     "Web/CSS/Reference/Properties",
     "Web/CSS/Reference/Selectors",
+    "Web/HTML",
     "Web/HTML/Guides",
     "Web/HTML/Guides/Cheatsheet",
     "Web/HTML/Guides/Date_and_time_formats",
@@ -113,6 +117,7 @@
     "Web/JavaScript/Guide/Using_classes",
     "Web/JavaScript/Guide/Working_with_objects",
     "Web/JavaScript/Reference/Functions",
+    "Web/JavaScript/Reference/Operators",
     "Web/JavaScript/Reference/Statements",
     "Web/Privacy",
     "Web/URI",
