@@ -1,6 +1,10 @@
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
 
+import { describeError, fetchWithRetry, mapLimit } from "./fetch-with-retry.js";
+
+const CONCURRENCY = 8;
+
 const file = path.join(import.meta.dirname, "tabs.json");
 const tabs = JSON.parse(await readFile(file, "utf8"));
 
@@ -28,38 +32,37 @@ console.log(`Checking ${entries.length} slugs…`);
 
 let updated = 0;
 
-await Promise.all(
-  entries.map(async (entry) => {
-    const url = `https://developer.mozilla.org/en-US/docs/${entry.slug}`;
+await mapLimit(entries, CONCURRENCY, async (entry) => {
+  const url = `https://developer.mozilla.org/en-US/docs/${entry.slug}`;
 
-    try {
-      const res = await fetch(url, { redirect: "follow" });
-      process.stdout.write(".");
+  try {
+    const res = await fetchWithRetry(url, {
+      method: "HEAD",
+      redirect: "follow",
+    });
+    process.stdout.write(".");
 
-      if (!res.ok) {
-        console.log(`\n⚠️ HTTP ${res.status} [${url}]`);
-        return;
-      }
-
-      const finalUrl = new URL(res.url);
-      const prefix = "/en-US/docs/";
-      if (!finalUrl.pathname.startsWith(prefix)) {
-        return;
-      }
-
-      const newSlug = decodeURIComponent(
-        finalUrl.pathname.slice(prefix.length),
-      );
-      if (newSlug !== entry.slug) {
-        console.log(`\n✏️ ${entry.slug} → ${newSlug}`);
-        entry.obj.slug = newSlug;
-        updated++;
-      }
-    } catch (error) {
-      console.log(`\n🔥 ERROR: ${error} [${url}]`);
+    if (!res.ok) {
+      console.log(`\n⚠️ HTTP ${res.status} [${url}]`);
+      return;
     }
-  }),
-);
+
+    const finalUrl = new URL(res.url);
+    const prefix = "/en-US/docs/";
+    if (!finalUrl.pathname.startsWith(prefix)) {
+      return;
+    }
+
+    const newSlug = decodeURIComponent(finalUrl.pathname.slice(prefix.length));
+    if (newSlug !== entry.slug) {
+      console.log(`\n✏️ ${entry.slug} → ${newSlug}`);
+      entry.obj.slug = newSlug;
+      updated++;
+    }
+  } catch (error) {
+    console.log(`\n🔥 ERROR: ${describeError(error)} [${url}]`);
+  }
+});
 
 console.log(`\n\nDone. ${updated} slug(s) updated.`);
 
