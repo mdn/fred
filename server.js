@@ -160,7 +160,7 @@ const loggedRariProxyErrors = new Set();
  * @param {string} rariUrl
  */
 const handleRariProxyError = (error, req, res, rariUrl) => {
-  if (res.headersSent || res.destroyed) {
+  if (res.destroyed) {
     return;
   }
 
@@ -170,6 +170,12 @@ const handleRariProxyError = (error, req, res, rariUrl) => {
   if (!loggedRariProxyErrors.has(errorCode)) {
     loggedRariProxyErrors.add(errorCode);
     console.error(`Rari proxy error (${errorCode}) for ${rariUrl}:`, error);
+  }
+
+  if (res.headersSent) {
+    // Abort so the client sees a truncated response, not a complete one.
+    res.destroy();
+    return;
   }
 
   if (!isDocumentRequest(req)) {
