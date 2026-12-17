@@ -1,5 +1,12 @@
 # Changelog
 
+## [2.14.0](https://github.com/mdn/fred/compare/v2.13.1...v2.14.0) (2026-12-17)
+
+
+### Features
+
+* **hooks:** strip UTM parameters after Glean initialization ([#2144](https://github.com/mdn/fred/issues/2144)) ([f3ced09](https://github.com/mdn/fred/commit/f3ced097d32d3e70f9eeede5244148e5409f7405))
+
 ## [2.13.1](https://github.com/mdn/fred/compare/v2.13.0...v2.13.1) (2026-12-11)
 
 
