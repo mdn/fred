@@ -24,6 +24,8 @@ import "source-map-support/register.js";
  */
 
 let devMode = true;
+// Set by scripts/server.js when `npm run start` launches Rari alongside Fred.
+const rariManagedByFred = process.env.RARI_MANAGED_BY_FRED === "true";
 /** @type {import("./build/render.js").render | undefined} */
 let prodRender;
 
@@ -134,6 +136,76 @@ const streamToBuffer = (stream) =>
     stream.on("end", () => resolve(Buffer.concat(chunks)));
     stream.on("error", reject);
   });
+
+/**
+ * @param {import("express").Request} req
+ * @returns {boolean}
+ */
+const isDocumentRequest = (req) =>
+  req.method === "GET" &&
+  !req.path.endsWith(".json") &&
+  !!(
+    req.headers["sec-fetch-dest"] === "document" ||
+    req.headers.accept?.includes("text/html")
+  );
+
+/** @type {Set<string>} */
+const loggedRariProxyErrors = new Set();
+
+/**
+ * @param {Error} error
+ * @param {import("express").Request} req
+ * @param {import("express").Response} res
+ * @param {string} rariUrl
+ */
+const handleRariProxyError = async (error, req, res, rariUrl) => {
+  if (res.destroyed) {
+    return;
+  }
+
+  const errorCode =
+    "code" in error && typeof error.code === "string" ? error.code : error.name;
+  // Log once per code: the fallback page retries every 3 seconds.
+  if (!loggedRariProxyErrors.has(errorCode)) {
+    loggedRariProxyErrors.add(errorCode);
+    console.error(`Rari proxy error (${errorCode}) for ${rariUrl}:`, error);
+  }
+
+  if (res.headersSent) {
+    // Abort so the client sees a truncated response, not a complete one.
+    res.destroy();
+    return;
+  }
+
+  res.setHeader("Cache-Control", "no-store");
+  res.setHeader("Retry-After", "3");
+
+  if (!isDocumentRequest(req)) {
+    const message = rariManagedByFred
+      ? `Rari may still be starting at ${rariUrl} (${errorCode}). If this persists, check the Rari terminal output.\n`
+      : `Rari is not available at ${rariUrl} (${errorCode}). Start it separately with: node --env-file=.env --run rari -- serve, or check that an existing Rari process is running.\n`;
+    res.writeHead(503, {
+      "Content-Length": Buffer.byteLength(message),
+      "Content-Type": "text/plain; charset=utf-8",
+    });
+    res.end(res.locals.wasHead ? undefined : message);
+    return;
+  }
+
+  res.statusCode = 503;
+  res.setHeader("Refresh", "3");
+  await serverRenderMiddleware(req, res, {
+    renderer: "RariUnavailable",
+    pageTitle: "Waiting for Rari…",
+    url: req.path,
+    noIndexing: true,
+    rariUnavailable: {
+      rariUrl,
+      errorCode,
+      managedByFred: rariManagedByFred,
+    },
+  });
+};
 
 export async function startServer() {
   let app = express();
@@ -329,6 +401,13 @@ export async function startServer() {
           res.writeHead(statusCode, proxyRes.headers);
           res.end(buffer);
         },
+        ...((devMode || WRITER_MODE) && {
+          error: (error, req, res) => {
+            if ("locals" in res) {
+              handleRariProxyError(error, req, res, RARI_URL);
+            }
+          },
+        }),
       },
     }),
   );

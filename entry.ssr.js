@@ -25,6 +25,7 @@ import { OuterLayout } from "./components/outer-layout/server.js";
 import { PageLayout } from "./components/page-layout/server.js";
 import { Playground } from "./components/playground/server.js";
 import { Plus } from "./components/plus/server.js";
+import { RariUnavailable } from "./components/rari-unavailable/server.js";
 import { Sandbox } from "./components/sandbox/server.js";
 import { asyncLocalStorage } from "./components/server/async-local-storage.js";
 import { SiteSearch } from "./components/site-search/server.js";
@@ -123,6 +124,8 @@ export async function render(path, partialContext, compilationStats) {
           }
           case "Sandbox":
             return Sandbox.render(context);
+          case "RariUnavailable":
+            return RariUnavailable.render(context);
           case "SpaNotFound":
           default:
             return NotFound.render(context);
