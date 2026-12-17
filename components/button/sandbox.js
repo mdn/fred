@@ -44,6 +44,12 @@ export class ButtonSandbox extends SandboxComponent {
         Button in <mdn-button .icon=${icon}>the middle</mdn-button> of text with
         icon.
       </p>
+      <p>
+        Button with a
+        <mdn-button description="Shown as tooltip, exposed as description"
+          >description</mdn-button
+        >.
+      </p>
       ${hrefs.map((href) =>
         disabled
           .filter((isDisabled) => !(href && isDisabled))

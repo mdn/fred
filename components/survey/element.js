@@ -218,9 +218,9 @@ export class MDNSurvey extends L10nMixin(LitElement) {
             .icon=${closeIcon}
             icon-only
             title=${title}
-            aria-label=${title}
             @click=${this.#dismiss}
-          ></mdn-button>
+            >${title}</mdn-button
+          >
         </header>
         ${
           this._survey.link

@@ -58,7 +58,7 @@ export const InteractiveExampleWithConsole = (Base) =>
                 id="execute"
                 @click=${this._run}
                 variant="secondary"
-                title=${this.l10n(
+                description=${this.l10n(
                   "interactive-example-run-example-and-show-console-ou",
                 )`Run example, and show console output`}
                 >${this.l10n("interactive-example-run")`Run`}</mdn-button
@@ -67,7 +67,7 @@ export const InteractiveExampleWithConsole = (Base) =>
                 id="reset"
                 @click=${this._reset}
                 variant="secondary"
-                title=${this.l10n(
+                description=${this.l10n(
                   "interactive-example-reset-example-and-clear-console",
                 )`Reset example, and clear console output`}
                 >${this.l10n("interactive-example-reset")`Reset`}</mdn-button
