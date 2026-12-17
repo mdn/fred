@@ -150,7 +150,7 @@
   "devEngines": {
     "packageManager": {
       "name": "npm",
-      "version": ">=11.8.0"
+      "version": ">=11.18.0"
     }
   },
   "allowScripts": {
