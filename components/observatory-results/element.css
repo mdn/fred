@@ -393,10 +393,6 @@ mdn-observatory-rescan-button {
 
   span.not-counted {
     color: var(--color-text-secondary);
-
-    a {
-      text-decoration: none;
-    }
   }
 
   /* Some column width hints on the different result table. */
