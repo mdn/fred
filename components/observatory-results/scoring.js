@@ -17,7 +17,7 @@ function ScoreModifier({ overallScore, scoreModifier }) {
     <span class=${!bonusEligible && scoreModifier > 0 ? "not-counted" : ""}>
       ${
         !bonusEligible && scoreModifier > 0
-          ? html`0<sup><a href="#bonus-points-explanation">*</a></sup>`
+          ? html`0<sup>*</sup>`
           : formattedScoreModifier
       }
     </span>
